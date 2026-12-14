@@ -1,3 +1,4 @@
+layout: {zmk_keyboard: temper}
 layers:
   default:
   - - Q
@@ -112,16 +113,7 @@ layers:
     - {type: held}
     - {t: ▽, type: trans}
   fun:
-  - - {t: ▽, type: trans}
-    - MUTE
-    - VOL DN
-    - VOL UP
-    - OUT TOG
-    - {t: ▽, type: trans}
-    - F7
-    - F8
-    - F9
-    - F12
+  - ['&bootloader', MUTE, VOL DN, VOL UP, OUT TOG, '&bootloader', F7, F8, F9, F12]
   - - {t: BT, h: '0'}
     - {t: BT, h: '1'}
     - {t: BT, h: '2'}
@@ -137,7 +129,7 @@ layers:
     - PP
     - NEXT
     - {t: ▽, type: trans}
-    - {t: ▽, type: trans}
+    - '&studio_unlock'
     - F1
     - F2
     - F3
