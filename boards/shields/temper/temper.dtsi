@@ -5,11 +5,60 @@
  */
 
 #include <dt-bindings/zmk/matrix_transform.h>
+#include <physical_layouts.dtsi>
 
 / {
     chosen {
-        zmk,kscan = &kscan0;
-        zmk,matrix_transform = &default_transform;
+        zmk,physical-layout = &temper_layout;
+    };
+
+    // Key positions taken from the switch footprints in raeedcho/temper's
+    // temper.kicad_pcb (1u = 18 mm choc spacing); right half is mirrored.
+    // Needed by ZMK Studio to draw the board.
+    temper_layout: temper_layout {
+        compatible = "zmk,physical-layout";
+        display-name = "Temper";
+        transform = <&default_transform>;
+        kscan = <&kscan0>;
+
+        keys  //                     w   h     x    y    rot    rx   ry
+            = <&key_physical_attrs 100 100     0  100      0     0    0>
+            , <&key_physical_attrs 100 100   100   33      0     0    0>
+            , <&key_physical_attrs 100 100   200    0      0     0    0>
+            , <&key_physical_attrs 100 100   300   37      0     0    0>
+            , <&key_physical_attrs 100 100   400   50      0     0    0>
+            , <&key_physical_attrs 100 100   779   50      0     0    0>
+            , <&key_physical_attrs 100 100   879   37      0     0    0>
+            , <&key_physical_attrs 100 100   979    0      0     0    0>
+            , <&key_physical_attrs 100 100  1079   33      0     0    0>
+            , <&key_physical_attrs 100 100  1179  100      0     0    0>
+            , <&key_physical_attrs 100 100     0  194      0     0    0>
+            , <&key_physical_attrs 100 100   100  128      0     0    0>
+            , <&key_physical_attrs 100 100   200   94      0     0    0>
+            , <&key_physical_attrs 100 100   300  131      0     0    0>
+            , <&key_physical_attrs 100 100   400  144      0     0    0>
+            , <&key_physical_attrs 100 100   779  144      0     0    0>
+            , <&key_physical_attrs 100 100   879  131      0     0    0>
+            , <&key_physical_attrs 100 100   979   94      0     0    0>
+            , <&key_physical_attrs 100 100  1079  128      0     0    0>
+            , <&key_physical_attrs 100 100  1179  194      0     0    0>
+            , <&key_physical_attrs 100 100     0  289      0     0    0>
+            , <&key_physical_attrs 100 100   100  222      0     0    0>
+            , <&key_physical_attrs 100 100   200  189      0     0    0>
+            , <&key_physical_attrs 100 100   300  226      0     0    0>
+            , <&key_physical_attrs 100 100   400  239      0     0    0>
+            , <&key_physical_attrs 100 100   779  239      0     0    0>
+            , <&key_physical_attrs 100 100   879  226      0     0    0>
+            , <&key_physical_attrs 100 100   979  189      0     0    0>
+            , <&key_physical_attrs 100 100  1079  222      0     0    0>
+            , <&key_physical_attrs 100 100  1179  289      0     0    0>
+            , <&key_physical_attrs 100 100   267  337      0     0    0>
+            , <&key_physical_attrs 100 100   379  351   1500   429  401>
+            , <&key_physical_attrs 100 100   493  369   3000   543  419>
+            , <&key_physical_attrs 100 100   686  369 (-3000)   736  419>
+            , <&key_physical_attrs 100 100   800  351 (-1500)   850  401>
+            , <&key_physical_attrs 100 100   912  337      0     0    0>
+            ;
     };
 
     default_transform: keymap_transform_0 {
@@ -30,18 +79,18 @@ RC(2,0) RC(2,1) RC(2,2) RC(2,3) RC(2,4)  RC(2,5) RC(2,6) RC(2,7) RC(2,8) RC(2,9)
 
     kscan0: kscan {
         compatible = "zmk,kscan-gpio-matrix";
-        label = "KSCAN";
-
         diode-direction = "col2row";
+
+        // Default is 5 ms each. Longer windows filter out switch chatter
+        // (double letters) and brief spurious contacts.
+        debounce-press-ms = <10>;
+        debounce-release-ms = <15>;
         row-gpios
             = <&pro_micro 4 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
             , <&pro_micro 5 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
             , <&pro_micro 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
             , <&pro_micro 7 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
             ;
-
     };
-
-    // TODO: per-key RGB node(s)?
 };
 
